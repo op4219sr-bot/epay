@@ -1,0 +1,12 @@
+# 易支付定时任务（每分钟跑一次,带各项任务参数）
+# 监控密钥写在 cronkey 占位上，需要先在 epay 后台 → 系统设置 里设置
+# 然后把下面的 YOUR_CRON_KEY 替换成同一个值
+
+# m h dom mon dow user command
+* * * * * root curl -fsS "http://nginx/cron.php?do=order&key=YOUR_CRON_KEY" >> /var/log/cron/cron.log 2>&1
+* * * * * root curl -fsS "http://nginx/cron.php?do=settle&key=YOUR_CRON_KEY" >> /var/log/cron/cron.log 2>&1
+* * * * * root curl -fsS "http://nginx/cron.php?do=notify&key=YOUR_CRON_KEY" >> /var/log/cron/cron.log 2>&1
+* * * * * root curl -fsS "http://nginx/cron.php?do=notify2&key=YOUR_CRON_KEY" >> /var/log/cron/cron.log 2>&1
+* * * * * root curl -fsS "http://nginx/cron.php?do=check&key=YOUR_CRON_KEY" >> /var/log/cron/cron.log 2>&1
+* * * * * root curl -fsS "http://nginx/cron.php?do=transfer&key=YOUR_CRON_KEY" >> /var/log/cron/cron.log 2>&1
+# 留一行空行,cron 要求文件以换行符结尾
